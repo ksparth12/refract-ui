@@ -23,6 +23,8 @@ coverage/
 *.tsbuildinfo
 /public/*.tgz
 *.tgz
+# Projects that have installed an older version still get it from here.
+!/public/refract-ui-0.1.0.tgz
 
 # Secrets
 .env*
