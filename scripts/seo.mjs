@@ -28,6 +28,8 @@ const map = await (await get("/sitemap.xml")).text();
 const pages = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => local(url));
 const pictures = new Set([...map.matchAll(/<image:loc>([^<]+)</g)].map(([, url]) => local(url)));
 expect(pages.length > 40, "/sitemap.xml", `only ${pages.length} pages`);
+const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+for (const path of pages) if (path.startsWith("/components/")) expect(readme.includes(`(${PUBLIC}${path})`), "README.md", `doesn't list ${path}`);
 
 const dates = JSON.parse(readFileSync(DATES, "utf8"));
 const links = new Map();
