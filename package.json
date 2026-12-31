@@ -18,7 +18,7 @@
     "seo": "node scripts/seo.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "typecheck": "cf workers types && react-router typegen && tsc && tsc -p tsconfig.worker.json && node scripts/library.mjs typecheck",
-    "deploy": "npm run build && cf deploy --prebuilt",
+    "deploy": "npm run build && node scripts/deploy.mjs",
     "test": "node scripts/library.mjs test",
     "build:lib": "node scripts/library.mjs build",
     "pack:lib": "npm pack -w refract-ui --pack-destination public"
