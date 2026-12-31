@@ -1,0 +1,53 @@
+import {
+	Links,
+	Meta,
+	Outlet,
+	Scripts,
+	ScrollRestoration,
+} from "react-router";
+
+import type { Route } from "./+types/root";
+import { ThemeScript } from "~/components/theme";
+import "./app.css";
+
+export const links: Route.LinksFunction = () => [
+	{ rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+	{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+	{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+	{ rel: "manifest", href: "/site.webmanifest" },
+];
+
+export function Layout({ children }: { children: React.ReactNode }) {
+	return (
+		<html lang="en" suppressHydrationWarning>
+			<head>
+				<meta charSet="utf-8" />
+				<meta name="viewport" content="width=device-width, initial-scale=1" />
+				<ThemeScript />
+				<Meta />
+				<Links />
+			</head>
+			<body>
+				{children}
+				<ScrollRestoration />
+				<Scripts />
+			</body>
+		</html>
+	);
+}
+
+export default function App() {
+	return <Outlet />;
+}
+
+/** Only for a failure of the frame itself: pages show their own errors inside it. */
+export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+	return (
+		<main className="p-6">
+			<h1 className="text-2xl font-semibold">Something went wrong</h1>
+			{import.meta.env.DEV && error instanceof Error && (
+				<pre className="mt-4 overflow-x-auto text-xs">{error.stack}</pre>
+			)}
+		</main>
+	);
+}

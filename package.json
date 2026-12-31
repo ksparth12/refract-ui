@@ -1,0 +1,48 @@
+{
+  "name": "refract-ui-site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A Liquid Glass UI component library for React.",
+  "homepage": "https://refractui.com",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Parth Sharma",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "npm run build:lib && npm run pack:lib && react-router build",
+    "preview": "npm run build && vite preview",
+    "share": "node scripts/share.mjs",
+    "seo": "node scripts/seo.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "typecheck": "cf workers types && react-router typegen && tsc && tsc -p tsconfig.worker.json && node scripts/library.mjs typecheck",
+    "deploy": "npm run build && cf deploy --prebuilt",
+    "test": "node scripts/library.mjs test",
+    "build:lib": "node scripts/library.mjs build",
+    "pack:lib": "npm pack -w refract-ui --pack-destination public"
+  },
+  "dependencies": {
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "@react-router/dev": "^8.5.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "cf": "^1.4.0",
+    "shiki": "^4.8.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "workspaces": [
+    "packages/*"
+  ]
+}

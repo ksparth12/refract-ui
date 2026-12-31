@@ -1,0 +1,6 @@
+{
+	// Cloudflare's runtime types redefine DOM names such as Element, so the Worker is checked on its own.
+	"extends": "./tsconfig.json",
+	"include": ["workers/**/*", "cloudflare.config.ts", ".cloudflare/types", ".react-router/types/+server-build.d.ts"],
+	"compilerOptions": { "lib": ["ES2023"], "paths": {} }
+}

@@ -1,0 +1,47 @@
+# The library's own source and tests stay private. What people use is the ready-built packages/refract-ui/dist.
+/packages/*/src/
+/packages/*/test/
+*.map
+
+# Private notes and copies
+/lab-notes/
+/notes/
+/private/
+*backup*/
+*.bak
+*.orig
+
+# Installed or made by a command
+node_modules/
+build/
+coverage/
+.cloudflare/
+.wrangler/
+.react-router/
+.vite/
+.cache/
+*.tsbuildinfo
+/public/*.tgz
+*.tgz
+
+# Secrets
+.env*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+.npmrc
+*.pem
+*.key
+*.p12
+
+# Logs, editors and systems
+*.log
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+.claude/
+CLAUDE.local.md

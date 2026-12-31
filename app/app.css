@@ -1,0 +1,317 @@
+@import "tailwindcss" source(".");
+@import "refract-ui/styles.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * In light, grays with a little violet in them. Everything rests on the floor. Wells are sunk into it
+ * and hold choices; raised things stand on it and can be pressed. Text has three strengths.
+ */
+:root {
+	color-scheme: light;
+	--floor: #f5f5fa;
+	--well: #e7e8f0;
+	--frame: #e7e8f0;
+	--sheet: #fdfdff;
+	--sheet-edge: rgb(40 42 80 / 0.1);
+	--raised: #ffffff;
+	--raised-hover: #f0f0f8;
+	--ink: #1b1c27;
+	--soft: #4a4d5e;
+	--muted: #5f6374;
+	--accent: #5453cf;
+	--hover: rgb(60 62 110 / 0.05);
+	--line: rgb(40 42 80 / 0.1);
+	--line-lit: transparent;
+	--sheen: rgb(255 255 255 / 0);
+	--lit: inset 0 -1px 0 rgb(40 42 80 / 0.04);
+	--drop: 0 0 0 1px rgb(40 42 80 / 0.08), 0 1px 1px rgb(40 42 80 / 0.06), 0 3px 6px -2px rgb(40 42 80 / 0.09);
+	--sunk: inset 0 1px 2px rgb(40 42 80 / 0.07);
+	--code-text: #1b1c27;
+	--code-quiet: #5f6374;
+	--code-keyword: #b0183f;
+	--code-string: #17692f;
+	--code-number: #a03a00;
+	--code-function: #6b36b8;
+	--code-tag: #0b57ab;
+	--code-attribute: #81500a;
+}
+/* Black, with plain grays. Nothing is darker than the floor, so a thin edge marks out the wells. */
+.dark {
+	color-scheme: dark;
+	--floor: #000000;
+	--well: #0c0c0d;
+	--frame: #161617;
+	--sheet: #050506;
+	--sheet-edge: rgb(255 255 255 / 0.15);
+	--raised: #1f1f21;
+	--raised-hover: #2a2a2d;
+	--ink: #f5f5f6;
+	--soft: #c2c2c6;
+	--muted: #929297;
+	--accent: #f5f5f6;
+	--hover: rgb(255 255 255 / 0.06);
+	--line: rgb(255 255 255 / 0.1);
+	--line-lit: transparent;
+	--sheen: rgb(255 255 255 / 0.06);
+	--lit: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px rgb(255 255 255 / 0.05);
+	--drop: 0 1px 2px rgb(0 0 0 / 0.6);
+	--sunk: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+	--code-text: #e6e6e9;
+	--code-quiet: #8b8b92;
+	--code-keyword: #ff8a98;
+	--code-string: #93dba0;
+	--code-number: #ffa572;
+	--code-function: #cdb0ff;
+	--code-tag: #74c4ff;
+	--code-attribute: #f5cd7d;
+}
+
+@theme inline {
+	--color-floor: var(--floor);
+	--color-well: var(--well);
+	--color-frame: var(--frame);
+	--color-ink: var(--ink);
+	--color-soft: var(--soft);
+	--color-muted: var(--muted);
+	--color-line: var(--line);
+	--color-accent: var(--accent);
+	--color-hover: var(--hover);
+}
+
+@layer base {
+	html {
+		@apply bg-floor text-ink antialiased;
+		/* Every scrollbar is only a thumb, in the gray of the sidebar's, with no track behind it. */
+		scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent;
+	}
+	::selection {
+		background: color-mix(in srgb, var(--accent) 30%, transparent);
+	}
+	html:has(.drawer:modal) {
+		overflow: hidden;
+	}
+}
+
+/* Only the theme fades the whole page (see fade.ts). A new page is simply there. */
+::view-transition {
+	pointer-events: none;
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+	animation-duration: 0.28s;
+}
+@keyframes fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}
+
+@layer components {
+	/* A component on its stage. It fades in where it is. */
+	.demo {
+		animation: fade-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+		@media (prefers-reduced-motion: reduce) {
+			animation: none;
+		}
+	}
+
+	/* A choice's track, sunk into the floor. */
+	.well {
+		background: var(--well);
+		box-shadow: var(--sunk);
+	}
+
+	/* Anything that stands on the floor: light falls on it from above. */
+	.raised,
+	.button {
+		background: linear-gradient(to top, transparent, var(--sheen)) var(--raised);
+		box-shadow: var(--lit), var(--drop);
+	}
+
+	/* Where you are: raised glass, made of light and shadow alone. */
+	.current,
+	.rows:not([data-placed]) [aria-current="page"] {
+		color: var(--ink);
+		background: linear-gradient(to top, transparent, var(--sheen)) var(--raised);
+		box-shadow: var(--lit), var(--drop);
+	}
+
+	/* The mark behind the current row. The edge in front leads and the other catches up, so it
+	   stretches on its way like a drop. */
+	.mark {
+		position: absolute;
+		inset-inline: 0;
+		visibility: hidden;
+		.rows[data-placed] & {
+			visibility: visible;
+			transition: 0.42s cubic-bezier(0.3, 0.9, 0.3, 1);
+			transition-property: top, bottom;
+		}
+		.rows[data-placed="down"] & {
+			transition-duration: 0.42s, 0.24s;
+		}
+		.rows[data-placed="up"] & {
+			transition-duration: 0.24s, 0.42s;
+		}
+		@media (prefers-reduced-motion: reduce) {
+			transition: none !important;
+		}
+	}
+
+	.button {
+		@apply focus-ring glide relative grid size-8 shrink-0 place-items-center rounded-xl text-soft transition-[background-color,color,scale];
+		&:hover {
+			color: var(--ink);
+			background-color: var(--raised-hover);
+		}
+		&:active {
+			scale: 0.96;
+		}
+	}
+
+	/* With the system's own colors there are no shadows, so what is chosen and what is a control get lines. */
+	@media (forced-colors: active) {
+		.well, .sheet, .button { outline: 1px solid ButtonBorder; outline-offset: -1px; }
+		.raised, .mark, .rows:not([data-placed]) [aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
+	}
+
+	/* What code is written on, set into a frame. Its edge is the inner one of two. */
+	.sheet {
+		background: var(--sheet);
+		box-shadow: inset 0 0 0 1px var(--sheet-edge);
+	}
+
+	/* Colored code (see plugins/code.ts), with numbered lines. The numbers can't be selected. */
+	.code {
+		color: var(--code-text);
+		counter-reset: line;
+		& code {
+			display: block;
+			width: max-content;
+			min-width: 100%;
+			padding-inline-end: 1.25rem;
+		}
+		& .line::before {
+			counter-increment: line;
+			content: counter(line);
+			display: inline-block;
+			width: 3rem;
+			padding-inline-end: 1.25rem;
+			text-align: end;
+			color: var(--code-quiet);
+			opacity: 0.7;
+		}
+	}
+
+	.drawer {
+		@apply fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-72 max-w-[85vw] overflow-y-auto overscroll-contain bg-floor text-ink shadow-2xl outline-none;
+		translate: -100%;
+		transition: translate 0.2s cubic-bezier(0.22, 1, 0.36, 1), overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+		&::backdrop {
+			background: rgb(0 0 0 / 0);
+			transition: background 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+		}
+		&[open] {
+			translate: 0;
+			&::backdrop {
+				background: rgb(0 0 0 / 0.4);
+			}
+		}
+		@starting-style {
+			&[open] {
+				translate: -100%;
+			}
+			&[open]::backdrop {
+				background: rgb(0 0 0 / 0);
+			}
+		}
+		@media (prefers-reduced-motion: reduce) {
+			&,
+			&::backdrop {
+				transition: none;
+			}
+		}
+	}
+}
+
+/* The pace of everything that slides or fades in place: a quick start and a long settle. */
+@utility glide {
+	transition-duration: 0.25s;
+	transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	@media (prefers-reduced-motion: reduce) {
+		transition-duration: 0s;
+	}
+}
+
+/* A spring that goes a hair past its place and back, for a piece that slides. */
+@utility spring {
+	transition-duration: 0.5s;
+	transition-timing-function: linear(0, 0.036, 0.122, 0.233, 0.352, 0.469, 0.575, 0.669, 0.748, 0.814, 0.866, 0.907, 0.939, 0.962, 0.979, 0.991, 0.998, 1.003, 1.006, 1.007, 1.008, 1.007, 1.007, 1.006, 1.005, 1.004, 1.003, 1.002, 1.002, 1.001, 1);
+	@media (prefers-reduced-motion: reduce) {
+		transition-duration: 0s;
+	}
+}
+
+@utility focus-ring {
+	&:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+}
+
+/* A list that scrolls without a scrollbar. An edge fades while there is more past it. */
+@property --fade-top {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+@property --fade-bottom {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+@keyframes scroll-fade {
+	from { --fade-top: 0px; --fade-bottom: 48px; }
+	5% { --fade-top: 32px; --fade-bottom: 48px; }
+	95% { --fade-top: 32px; --fade-bottom: 48px; }
+	to { --fade-top: 32px; --fade-bottom: 0px; }
+}
+@utility scroll-fade {
+	scrollbar-width: none;
+	mask-image: linear-gradient(to bottom, transparent, black var(--fade-top), black calc(100% - var(--fade-bottom)), transparent);
+	animation: scroll-fade linear both;
+	animation-timeline: scroll(self);
+	scroll-timeline: --list block;
+}
+
+/* A slim mark in the sidebar's margin for how far down its list is, while the pointer is over it.
+   Without anything to scroll the animation doesn't run, and the mark stays hidden. */
+@keyframes scroll-thumb {
+	from { visibility: visible; top: 4px; }
+	to { visibility: visible; top: calc(100% - 52px); }
+}
+@utility scroll-area {
+	timeline-scope: --list;
+}
+@utility scroll-thumb {
+	position: absolute;
+	right: -9px;
+	width: 4px;
+	height: 48px;
+	border-radius: 2px;
+	background: var(--muted);
+	pointer-events: none;
+	visibility: hidden;
+	opacity: 0;
+	transition: opacity 0.25s;
+	animation: scroll-thumb linear both;
+	animation-timeline: --list;
+	.scroll-area:hover > & {
+		opacity: 0.55;
+	}
+}

@@ -1,0 +1,36 @@
+/* The links for a star and a coffee. Everything here waits until its link is pointed at. */
+@keyframes support-slosh { to { transform: translateX(12px); } }
+@keyframes support-coffee { to { transform: translateX(18px); } }
+@keyframes support-steam { from { stroke-dashoffset: 1; opacity: 0; } 40% { opacity: 0.9; } to { stroke-dashoffset: -1; opacity: 0; } }
+
+@layer components {
+	:root { --gold: #f0a91b; --bmc: #ffdd00; }
+	.support-line, .support-steam { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+	.support-line { stroke-width: 1.75; transition: stroke 0.3s; }
+	.support-steam { stroke-width: 3; stroke-dasharray: 1; opacity: 0; }
+	.support-spin, .support-level { transform-box: view-box; transform-origin: 12px 12px; transition: transform 0.7s var(--support-spring); }
+	.support-level { transform: translateY(24px); }
+	.support-slosh { fill: var(--gold); }
+	.support-coffee { fill: var(--bmc); }
+	.support-tip, .support-even { transform-box: view-box; transform-origin: 17px 40px; transition: transform 0.7s var(--support-spring); }
+	.support-roll { transition: translate 0.45s cubic-bezier(0.3, 1.35, 0.5, 1); }
+	.support {
+		--support-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+
+		&:is(:hover, :focus-visible) {
+			.support-spin { transform: rotate(72deg); }
+			.support-level { transform: rotate(-72deg) translateY(1px); }
+			.support-line { stroke: var(--gold); }
+			.support-slosh { animation: support-slosh 1.1s linear infinite; }
+			.support-roll { translate: 0 -100%; }
+			.support-tip { transform: rotate(-9deg); }
+			.support-even { transform: rotate(9deg) translateY(-1.5px); }
+			.support-coffee { animation: support-coffee 1.2s linear infinite; }
+			.support-steam { animation: support-steam 1.6s var(--late) ease-in-out infinite; }
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.support, .support * { animation: none !important; transition: none !important; }
+	}
+}
