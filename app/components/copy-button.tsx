@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { countCopy } from "~/visits";
 import { CheckIcon, CopyIcon } from "./icons";
 
 /** Copies text, and says so for a moment. */
@@ -9,7 +10,11 @@ export function useCopy(text: string) {
 		const timer = setTimeout(() => setCopied(undefined), 1500);
 		return () => clearTimeout(timer);
 	}, [copied]);
-	return { copied: copied === text, copy: () => navigator.clipboard.writeText(text).then(() => setCopied(text), () => {}) };
+	const done = () => {
+		setCopied(text);
+		countCopy(text);
+	};
+	return { copied: copied === text, copy: () => navigator.clipboard.writeText(text).then(done, () => {}) };
 }
 
 /** Two sheets that turn into a tick. */
