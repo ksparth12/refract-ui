@@ -82,7 +82,8 @@ if (unknown.length) {
 	console.error(`No picture for ${unknown.join(", ")}.`);
 	process.exit(1);
 }
-const queue = asked.length ? asked : all;
+// The picture of all components says how many there are, so a new one changes it too.
+const queue = asked.length ? [...new Set([...asked, ...(asked.some((id) => id !== "home") ? ["components"] : [])])] : all;
 mkdirSync(join(PUBLIC, "share"), { recursive: true });
 const folder = mkdtempSync(join(tmpdir(), "share-"));
 const results = await Promise.allSettled(Array.from({ length: Math.min(AT_ONCE, queue.length) }, async (_, i) => {

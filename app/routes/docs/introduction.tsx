@@ -92,7 +92,7 @@ export default function Introduction() {
 				/>
 			</Section>
 
-			<Section title={`All ${ENTRIES.length} Liquid Glass components`}>
+			<Section title={`All ${ENTRIES.length} Liquid Glass components`} id="all-components">
 				<div className="grid gap-x-6 gap-y-8 pt-1 sm:grid-cols-2 lg:grid-cols-4">
 					{DEMOS.map((group) => (
 						<div key={group.title}>

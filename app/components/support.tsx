@@ -1,5 +1,6 @@
 import { useId, type CSSProperties } from "react";
 import { COFFEE, REPO } from "~/site";
+import { useStars } from "~/stars";
 import "./support.css";
 
 const STAR = "M12.00 2.60L14.65 8.36L20.94 9.10L16.28 13.39L17.53 19.60L12.00 16.50L6.47 19.60L7.72 13.39L3.06 9.10L9.35 8.36Z";
@@ -43,8 +44,8 @@ function Cup({ className }: { className: string }) {
 const short = (count: number) => (count < 1000 ? String(count) : `${(Math.floor(count / 100) / 10).toFixed(1).replace(".0", "")}k`);
 
 /** How many stars there are. Pointed at, it turns to what it would be with one more. */
-function Count() {
-	const [now, next] = [short(REPO.stars), short(REPO.stars + 1)];
+function Count({ stars }: { stars: number }) {
+	const [now, next] = [short(stars), short(stars + 1)];
 	const parts = now.length === next.length ? [...now].map((digit, i) => [digit, next[i]!]) : [[now, next]];
 	return (
 		<span aria-hidden="true" className="flex tabular-nums">
@@ -66,12 +67,13 @@ const behind = "absolute left-1/2 -top-[5px] -translate-x-1/2 text-ink transitio
  * for the footer. In the header, close to the edge of the window, they come up less far.
  */
 export function Support({ words, className = "" }: { words?: boolean; className?: string }) {
+	const stars = useStars();
 	const size = words ? "h-9 px-4" : "h-8 px-3";
 	return (
 		<div className={`flex shrink-0 items-center gap-2 sm:gap-2.5 ${words ? "text-[14px]" : "text-[13px]"} ${className}`}>
-			<a href={REPO.url} target="_blank" rel="noreferrer" aria-label={`Star on GitHub, ${REPO.stars} so far`} className="support group focus-ring relative rounded-full">
+			<a href={REPO.url} target="_blank" rel="noreferrer" aria-label={stars === undefined ? "Star on GitHub" : `Star on GitHub, ${stars} so far`} className="support group focus-ring relative rounded-full">
 				<Cat className={`${behind} size-[26px] group-hover:-rotate-6 ${words ? "group-hover:-top-[17px] group-focus-visible:-top-[17px]" : "group-hover:-top-[14px] group-focus-visible:-top-[14px]"}`} />
-				<span className={`${pill} ${size} bg-frame text-ink`}><Star className="size-4" /><Count />{words && <span className="font-medium text-soft">on GitHub</span>}</span>
+				<span className={`${pill} ${size} bg-frame text-ink`}><Star className="size-4" />{stars === undefined ? "Star" : <Count stars={stars} />}{words && <span className="font-medium text-soft">on GitHub</span>}</span>
 			</a>
 			<a href={COFFEE} target="_blank" rel="noreferrer" aria-label="Buy me a coffee" className="support group focus-ring relative rounded-full">
 				<Cup className={`${behind} h-[30px] ${words ? "group-hover:-top-[21px] group-focus-visible:-top-[21px]" : "group-hover:-top-[12px] group-focus-visible:-top-[12px]"}`} />

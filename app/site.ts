@@ -11,8 +11,8 @@ export const markdownPath = (path: string) => (path === "/" ? "/index.md" : `${p
 /** The picture of a component for shared links. */
 export const sharePath = (id: string) => `/share/${id}.jpg`;
 
-/** Where the code is, and how many like it. */
-export const REPO = { url: "https://github.com/ksparth12/refract-ui", stars: 0 };
+/** Where the code is. */
+export const REPO = { url: "https://github.com/ksparth12/refract-ui" };
 
 export const COFFEE = "https://buymeacoffee.com/ksparth12";
 

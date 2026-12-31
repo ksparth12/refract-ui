@@ -1,5 +1,7 @@
-import { createRequestHandler } from "react-router";
+import { RouterContextProvider, createRequestHandler } from "react-router";
 import { SITE, markdownPath } from "../app/site";
+import { askStars } from "../app/stars";
+import { stars } from "./stars";
 
 const requestHandler = createRequestHandler(
 	() => import("virtual:react-router/server-build"),
@@ -33,24 +35,26 @@ function wants(accept: string, type: string) {
 /** A page, which has HTML and Markdown at the same address. Files and data have a dot in their name. */
 const isPage = (path: string) => !path.includes(".") && !path.startsWith("/r/") && !path.startsWith("/__") && !path.startsWith("/share/");
 
-async function answer(request: Request, url: URL) {
+async function answer(request: Request, url: URL, context: RouterContextProvider) {
 	const path = url.pathname;
 	const accept = request.headers.get("Accept") ?? "";
 	const asked = wants(accept, "text/markdown");
 	const markdown = isPage(path) ? asked > 0 && asked >= wants(accept, "text/html") : path.endsWith(".md") && !path.startsWith("/.well-known/");
-	if (!markdown) return requestHandler(request);
+	if (!markdown) return requestHandler(request, context);
 	const page = path.replace(/\.md$/, "").replace(/^\/index$/, "/");
-	return requestHandler(new Request(new URL(`/md${page}`, url), request));
+	return requestHandler(new Request(new URL(`/md${page}`, url), request), context);
 }
 
 export default {
-	async fetch(request) {
+	async fetch(request, _env, ctx) {
 		const url = new URL(request.url);
 		const reads = request.method === "GET" || request.method === "HEAD";
 		const right = reads && rightAddress(url);
 		if (right) return new Response(null, { status: 301, headers: { Location: right } });
 
-		const made = await (reads ? answer(request, url) : requestHandler(request));
+		const context = new RouterContextProvider();
+		context.set(askStars, () => stars(ctx));
+		const made = await (reads ? answer(request, url, context) : requestHandler(request, context));
 		const response = new Response(made.body, made);
 		const { headers } = response;
 		if (isPage(url.pathname)) headers.append("Vary", "Accept");

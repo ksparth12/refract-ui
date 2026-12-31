@@ -8,6 +8,7 @@ import {
 
 import type { Route } from "./+types/root";
 import { ThemeScript } from "~/components/theme";
+import { askStars } from "~/stars";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
@@ -16,6 +17,11 @@ export const links: Route.LinksFunction = () => [
 	{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
 	{ rel: "manifest", href: "/site.webmanifest" },
 ];
+
+export const loader = async ({ context }: Route.LoaderArgs) => ({ stars: await context.get(askStars)() });
+
+/** The stars stay as they are while you move between pages. */
+export const shouldRevalidate = () => false;
 
 export function Layout({ children }: { children: React.ReactNode }) {
 	return (

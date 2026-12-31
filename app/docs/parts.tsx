@@ -60,8 +60,7 @@ const Onward = ({ to, scene, title, invite }: { to: string; scene: SceneId; titl
 
 const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-export function Section({ title, children }: { title: string; children: ReactNode }) {
-	const id = slug(title);
+export function Section({ title, id = slug(title), children }: { title: string; /** For a title that changes, so that links to it last. */ id?: string; children: ReactNode }) {
 	return (
 		<section aria-labelledby={id} className="mt-16 grid grid-cols-[minmax(0,1fr)] gap-4 first:mt-2">
 			<h2 id={id} className="scroll-mt-20 text-[22px]/7 font-semibold tracking-tight text-balance">
