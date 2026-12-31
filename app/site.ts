@@ -16,6 +16,9 @@ export const REPO = { url: "https://github.com/ksparth12/refract-ui", stars: 0 }
 
 export const COFFEE = "https://buymeacoffee.com/ksparth12";
 
+/** Where people can write to. */
+export const EMAIL = "hello@refractui.com";
+
 /** What each package manager runs a package with. */
 export const RUNNERS = {
 	npm: "npx",

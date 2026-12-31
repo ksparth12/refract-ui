@@ -5,6 +5,7 @@ import { COLUMN } from "~/home/part";
 import { Waterline } from "~/home/waterline";
 import { ALL_PATH, ENTRIES, componentPath, findEntry } from "~/previews";
 import { loadScene } from "~/scenes";
+import { EMAIL } from "~/site";
 import { ArrowIcon } from "./icons";
 import { Support } from "./support";
 
@@ -55,7 +56,10 @@ export function SiteFooter({ framed }: { /** Beside the sidebar, where the colum
 			</div>
 			<div className={`${column} pt-14`}>
 				<div className="flex min-h-9 flex-wrap items-center justify-between gap-x-8 gap-y-4 px-1 text-[14px]/6 text-muted">
-					<p>© 2026 Parth Sharma</p>
+					<div className="flex flex-wrap gap-x-6 gap-y-1">
+						<p>© 2026 Parth Sharma</p>
+						<a href={`mailto:${EMAIL}`} className="focus-ring rounded-md text-soft transition-colors hover:text-ink">{EMAIL}</a>
+					</div>
 					<Support words />
 				</div>
 			</div>
