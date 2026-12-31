@@ -9,6 +9,7 @@ import {
 import type { Route } from "./+types/root";
 import { ThemeScript } from "~/components/theme";
 import { askStars } from "~/stars";
+import { SCRIPT_PATH, START } from "~/visits";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
@@ -32,6 +33,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<ThemeScript />
 				<Meta />
 				<Links />
+				{import.meta.env.PROD && (
+					<>
+						<script dangerouslySetInnerHTML={{ __html: START }} />
+						<script async fetchPriority="low" src={SCRIPT_PATH} />
+					</>
+				)}
 			</head>
 			<body>
 				{children}

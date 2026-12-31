@@ -37,5 +37,6 @@ When one is removed or gets another id, do the same, delete its picture in `publ
 - Ask the owner first, each time.
 - Run `npm run build`, `npm run typecheck`, `npm test` and `npm run seo`. GitHub runs the build and the type check again on each push (`.github/workflows/ci.yml`).
 - `npm run deploy` builds the site and puts it online. It signs in with what `.env` holds. Never print or commit that file.
+- Visits are counted by the owner's Plausible through this site's own Worker (`app/visits.ts`, `workers/visits.ts`). It has to pass on the visitor's address in `X-Plausible-IP`. Without it, everyone is one visitor from the wrong country with an endless visit.
 - The number of stars comes from GitHub by itself (`workers/stars.ts`).
 - The list of AI crawlers in `app/routes/robots.ts` has a twin: a firewall rule at Cloudflare. Change both.

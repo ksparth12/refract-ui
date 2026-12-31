@@ -2,6 +2,7 @@ import { RouterContextProvider, createRequestHandler } from "react-router";
 import { SITE, markdownPath } from "../app/site";
 import { askStars } from "../app/stars";
 import { stars } from "./stars";
+import { visits } from "./visits";
 
 const requestHandler = createRequestHandler(
 	() => import("virtual:react-router/server-build"),
@@ -51,6 +52,9 @@ export default {
 		const reads = request.method === "GET" || request.method === "HEAD";
 		const right = reads && rightAddress(url);
 		if (right) return new Response(null, { status: 301, headers: { Location: right } });
+
+		const counted = visits(request, url.pathname);
+		if (counted) return counted;
 
 		const context = new RouterContextProvider();
 		context.set(askStars, () => stars(ctx));
