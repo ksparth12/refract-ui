@@ -3,6 +3,9 @@
 /packages/*/test/
 *.map
 
+# The launch video: its project, recordings and music
+/video/
+
 # Private notes and copies
 /lab-notes/
 /notes/
