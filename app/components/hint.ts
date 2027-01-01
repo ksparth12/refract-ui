@@ -1,3 +1,7 @@
+/** Raise it to show every hint once more to everybody, also to who has seen them. Nothing else that is kept changes. */
+const ROUND = 2;
+const kept = (key: string) => `${key}-${ROUND}`;
+
 /** Kept once a star was asked for or its link was followed. Nobody is asked after that. */
 export const STAR_KEY = "refract-star-hint";
 
@@ -9,7 +13,7 @@ export const MAKE_WAY = "refract-make-way";
 
 /** Keeps that a component was looked at, and returns how many were so far, over all visits. */
 export function lookedAt(id: string) {
-	const key = "refract-looked-at";
+	const key = kept("refract-looked-at");
 	try {
 		const ids = new Set((localStorage.getItem(key) ?? "").split(" ").filter(Boolean)).add(id);
 		// More than a few are never asked for.
@@ -20,11 +24,28 @@ export function lookedAt(id: string) {
 	}
 }
 
-/** True the first time it is asked for a key in this browser. Where storage is blocked never, or a hint would come back on every visit. */
+/** True the first time it is asked for a key in this browser, and once more after unlessSeen(). Where storage is blocked never, or a hint would come back on every visit. */
 export function once(key: string) {
 	try {
-		if (localStorage.getItem(key)) return false;
-		localStorage.setItem(key, "seen");
+		const last = localStorage.getItem(kept(key));
+		if (last && last !== "again") return false;
+		localStorage.setItem(kept(key), last ? "twice" : "seen");
+		return true;
+	} catch {
+		return false;
+	}
+}
+
+/** So long a hint has to be there to count as seen, ms. */
+const SEEN = 2500;
+
+/** For a hint that went because the page changed: if nobody had the time to see it, it may come once more. Returns whether it may. */
+export function unlessSeen(key: string, since: number) {
+	if (Date.now() - since >= SEEN) return false;
+	try {
+		// Only one more time, or it would follow someone in a hurry from page to page.
+		if (localStorage.getItem(kept(key)) !== "seen") return false;
+		localStorage.setItem(kept(key), "again");
 		return true;
 	} catch {
 		return false;
@@ -59,7 +80,14 @@ export function whenSeen(element: Element, ms: number, run: () => void) {
 // While working on the site, every reload is a first visit. None of this gets into the built site.
 if (import.meta.env.DEV && typeof window !== "undefined") {
 	try {
-		for (const key of Object.keys(localStorage)) if (/^refract-(.+-hint|looked-at)$/.test(key)) localStorage.removeItem(key);
+		for (const key of Object.keys(localStorage)) if (/^refract-(.+-hint|looked-at)(-\d+)?$/.test(key)) localStorage.removeItem(key);
+		// To look at one of the later hints at once: /components/button?hint=x or ?hint=star.
+		const wanted = new URLSearchParams(location.search).get("hint");
+		if (wanted) {
+			once("refract-sidebar-hint");
+			if (wanted === "x") once(STAR_KEY);
+			localStorage.setItem(kept("refract-looked-at"), wanted === "x" ? "1 2 3 4" : "1 2");
+		}
 	} catch {
 		// Storage can be blocked. Then there are no hints either.
 	}

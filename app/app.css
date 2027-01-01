@@ -108,7 +108,7 @@
 @keyframes waver-in { from { transform: translateY(14px) scale(0.2) rotate(-20deg); } }
 @keyframes waver-blink { 0%, 92%, 100% { transform: none; } 96% { transform: scaleY(0.1); } }
 @keyframes waver-sway { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
-@keyframes waver-wave { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(20deg); } }
+@keyframes waver-wave { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(14deg); } }
 @keyframes star-tag {
 	from { opacity: 0; transform: translateY(-10px) rotate(9deg); }
 	35% { opacity: 1; transform: rotate(-5deg); }
@@ -193,7 +193,7 @@
 		}
 	}
 
-	/* Someone yellow with an outline drawn by hand, who pops up, blinks and waves. Their place is the lower right of the words. */
+	/* Someone yellow who pops up, blinks and waves, with the words beside them. */
 	.waver {
 		position: absolute;
 		display: flex;
@@ -205,23 +205,26 @@
 		text-align: right;
 		white-space: nowrap;
 		& svg {
-			stroke: #2a2110;
-			stroke-width: 2;
+			stroke: none;
+			filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.22));
 			animation: waver-in 0.7s linear(0, 0.34 12%, 0.94 28%, 1.16 40%, 1.1 52%, 0.97 68%, 1) backwards;
-			transform-origin: 50% 100%;
+			transform-origin: 60% 100%;
 		}
 		& svg path {
 			stroke-dasharray: none;
 			animation: none;
 		}
-		& .waver-skin { fill: #ffd02e; }
-		& .waver-cheek { stroke: #ff8a5c; stroke-width: 5; }
-		& .waver-eyes { stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: waver-blink 3s 1.2s infinite; }
-		& .waver-smile { fill: #7a2e1d; }
+		& .waver-cheek { fill: #ff7d4d; opacity: 0.55; }
+		& .waver-eyes { fill: #5b2c12; transform-box: fill-box; transform-origin: center; animation: waver-blink 3s 1.2s infinite; }
+		& .waver-mouth { fill: #5b2c12; }
+		& .waver-tongue { fill: #ff6b6b; }
+		& .waver-edge { stroke: #e58a0c; stroke-width: 6.4; }
+		& .waver-fingers { stroke: #ffd23f; stroke-width: 4.2; }
+		& .waver-fist { fill: #ffd23f; stroke: #e58a0c; stroke-width: 1.2; }
 		& .waver-body { transform-box: fill-box; transform-origin: 50% 90%; animation: waver-sway 1.6s 0.6s ease-in-out infinite alternate; }
-		& .waver-hand { transform-box: fill-box; transform-origin: 20% 95%; animation: waver-wave 0.9s 0.6s ease-in-out infinite; }
+		& .waver-hand { transform-box: fill-box; transform-origin: 50% 100%; animation: waver-wave 0.9s 0.6s ease-in-out infinite; }
 		&:hover .waver-hand { animation-duration: 0.45s; }
-		& .waver-words { animation: fade-in 0.4s 0.35s backwards; }
+		& .waver-words { rotate: -4deg; animation: fade-in 0.4s 0.35s backwards; }
 		@media (prefers-reduced-motion: reduce) {
 			&, & * {
 				animation: none !important;

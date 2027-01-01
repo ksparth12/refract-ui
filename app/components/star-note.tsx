@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useStars, wentToStar } from "~/live-stars";
 import { REPO } from "~/site";
-import { MAKE_WAY, STAR_KEY, lookedAt, once, whenSeen } from "./hint";
+import { MAKE_WAY, STAR_KEY, lookedAt, once, unlessSeen, whenSeen } from "./hint";
 
 /** How long it stays if nobody follows it, ms. */
 const STAYS = 8000;
 /** So many components have to be looked at, each for a while, ms. */
 const ENOUGH = 3;
-const LOOK = 2500;
+const LOOK = 1500;
 /** Only between these widths is there nothing below the star. */
 const way = () => (matchMedia("(min-width: 64rem) and (max-width: 79.99rem)").matches ? "straight" : matchMedia("(min-width: 40rem)").matches ? "around" : undefined);
 const FOLLOWED = "refract-followed";
@@ -57,6 +57,7 @@ export function useStarNote(id: string, picture: RefObject<HTMLElement | null>) 
 		if (!star) return;
 		const soon = ask === "copied" ? 250 : 600;
 		let stop = () => {};
+		let since = 0;
 		const go = () => {
 			if (!("asked" in star.dataset)) return;
 			stop();
@@ -79,10 +80,16 @@ export function useStarNote(id: string, picture: RefObject<HTMLElement | null>) 
 				leaving: false,
 			});
 			star.dataset.asked = "";
+			since = Date.now();
 			stop = whenSeen(picture.current!, STAYS, go);
 		};
 		stop = whenSeen(star, soon, show);
-		leave.current = go;
+		leave.current = () => {
+			const again = "asked" in star.dataset && unlessSeen(STAR_KEY, since);
+			go();
+			// The next component asks anew.
+			if (again) setAsk(undefined);
+		};
 		star.addEventListener("click", go);
 		star.addEventListener(FOLLOWED, go);
 		window.addEventListener("resize", go);
