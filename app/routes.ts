@@ -19,6 +19,7 @@ export default [
 		route("docs/liquid-glass-effect", "routes/docs/glass.tsx"),
 		route("docs/styling", "routes/docs/styling.tsx"),
 		route("docs/license", "routes/docs/license.tsx"),
+		route("sponsors", "routes/sponsors.tsx"),
 		route("components", "routes/components.tsx"),
 		route("components/:id", "routes/component.tsx"),
 	]),

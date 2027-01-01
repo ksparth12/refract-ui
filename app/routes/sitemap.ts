@@ -1,6 +1,7 @@
 import { DOC_LIST, LICENSE } from "~/docs";
 import { ALL_PATH, ENTRIES, componentPath } from "~/previews";
 import { SITE, changedOn, sharePath } from "~/site";
+import { SPONSORS_PATH } from "~/sponsors";
 
 /** Every page a search engine shall know, with its picture and the day its text last changed. */
 export function loader() {
@@ -10,6 +11,7 @@ export function loader() {
 		[ALL_PATH, sharePath("components")],
 		...ENTRIES.map(({ id }): [string, string] => [componentPath(id), sharePath(id)]),
 		[LICENSE.path, "/preview.jpg"],
+		[SPONSORS_PATH, "/preview.jpg"],
 	];
 	const urls = pages.map(([path, image]) => {
 		const day = changedOn(path);

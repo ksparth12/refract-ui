@@ -19,6 +19,10 @@ A Liquid Glass component library for React and its site, https://refractui.com. 
 
 When one is removed or gets another id, do the same, delete its picture in `public/share`, and run `npm run share -- components`.
 
+## When a sponsor is added
+
+Add it to `app/sponsors.tsx`. The home page, `/sponsors`, the page of all components and the page of each component follow from that list. There are two plans, gold and silver (`PLANS`). Gold is on every page and has five places (`MOST`). Silver is only on the home page, `/sponsors` and in the README, there with a smaller icon. What each plan gets is in `PLACES` in `app/routes/sponsors.tsx`. Remind the owner of the shout-out on X, which both get. Add it to "Sponsors" in `README.md` too, with its icon in `.github/readme`, the same for light and dark. Then run `npm run seo` with the site running.
+
 ## When the library changes
 
 - Raise `version` in `packages/refract-ui/package.json`, then run `npm install --package-lock-only`. Never change a version that is already online: projects that have installed it know its checksum, and their next install would fail.

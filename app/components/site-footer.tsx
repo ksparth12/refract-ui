@@ -6,6 +6,7 @@ import { Waterline } from "~/home/waterline";
 import { ALL_PATH, ENTRIES, componentPath, findEntry } from "~/previews";
 import { loadScene } from "~/scenes";
 import { EMAIL } from "~/site";
+import { SPONSORS_PATH } from "~/sponsors";
 import { ArrowIcon } from "./icons";
 import { Support } from "./support";
 
@@ -51,6 +52,7 @@ export function SiteFooter({ framed }: { /** Beside the sidebar, where the colum
 					<Group title="More">
 						<li><a href="/llms.txt" className={link}>For AI tools</a></li>
 						<li><Link prefetch="intent" to={LICENSE.path} className={link}>License</Link></li>
+						<li><Link prefetch="intent" to={SPONSORS_PATH} className={link}>Sponsors</Link></li>
 					</Group>
 				</div>
 			</div>

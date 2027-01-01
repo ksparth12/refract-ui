@@ -112,6 +112,27 @@ Each one has its own page with a live example, its code and its command.
 
 <p align="center"><img src=".github/readme/rule.webp" width="100%" alt=""></p>
 
+## Sponsors
+
+<p align="center">
+  <a href="https://wensity.com"><img src=".github/readme/sponsor-wensity.webp" width="72" height="72" align="absmiddle" alt=""></a>&nbsp;&nbsp;&nbsp;<a href="https://wensity.com"><b>Wensity</b></a> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://skimbly.com"><img src=".github/readme/sponsor-skimbly.svg" width="72" height="72" align="absmiddle" alt=""></a>&nbsp;&nbsp;&nbsp;<a href="https://skimbly.com"><b>Skimbly</b></a>
+</p>
+
+<p align="center">
+  <br>
+  <a href="https://ranky.dev"><img src=".github/readme/sponsor-ranky.svg" width="32" height="32" align="absmiddle" alt=""></a>&nbsp;&nbsp;<a href="https://ranky.dev">Ranky</a> &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://doblique.com"><img src=".github/readme/sponsor-doblique.svg" width="32" height="32" align="absmiddle" alt=""></a>&nbsp;&nbsp;<a href="https://doblique.com">Doblique</a> &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://layro.dev"><img src=".github/readme/sponsor-layro.svg" width="32" height="32" align="absmiddle" alt=""></a>&nbsp;&nbsp;<a href="https://layro.dev">Layro</a>
+</p>
+
+<p align="center">
+  <br>
+  Want your logo here? <a href="https://refractui.com/sponsors">See how it works</a> or write to <a href="mailto:hello@refractui.com?subject=Sponsoring%20Refract%20UI">hello@refractui.com</a>.
+</p>
+
+<p align="center"><img src=".github/readme/rule.webp" width="100%" alt=""></p>
+
 ## For AI coding tools
 
 Point your tool to [refractui.com/llms.txt](https://refractui.com/llms.txt). It lists every component with its command. Any page is also there as Markdown: add `.md` to its address.

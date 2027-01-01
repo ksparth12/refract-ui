@@ -10,6 +10,7 @@ const icon = (d: string) =>
 	};
 
 export const MenuIcon = icon("M4 7h16M4 12h16M4 17h16");
+export const PlusIcon = icon("M12 5v14M5 12h14");
 export const CloseIcon = icon("m6 6 12 12M18 6 6 18");
 export const MoonIcon = icon("M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z");
 export const SunIcon = icon("M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4");

@@ -10,6 +10,7 @@ import { CodeView } from "./code-view";
 import { Command } from "./command";
 import { FollowNote } from "./follow-note";
 import { ResetIcon } from "./icons";
+import { SponsorLine } from "./sponsor-icons";
 import { StarLoop, StarTag, useStarNote } from "./star-note";
 
 /** The component live on a picture, or the code of what is shown, filling the page below its header. */
@@ -33,7 +34,7 @@ export function Preview({ entry }: { entry: DemoEntry }) {
 				</button>
 				<Choice label="View" value={view} options={{ preview: "Preview", code: "Code" }} onChange={setView} />
 			</PageHeader>
-			<section ref={picture} aria-label="Preview" data-view={view} className="relative min-h-[560px] flex-1 overflow-hidden rounded-2xl shadow-[0_12px_32px_-16px_rgb(20_20_50/0.35)]">
+			<section ref={picture} aria-label="Preview" data-view={view} className="relative min-h-[560px] flex-1 lg:min-h-[500px] overflow-hidden rounded-2xl shadow-[0_12px_32px_-16px_rgb(20_20_50/0.35)]">
 				{/* The component stays as it was left while its code covers it. Once covered it is hidden, or
 				    the picture would show through the smoothed edge of the corners. */}
 				<GlassProvider
@@ -62,6 +63,7 @@ export function Preview({ entry }: { entry: DemoEntry }) {
 				<LookChoices look={look} setLook={setLook} />
 				<BackdropChoice scene={scene} setScene={(next) => pick(id, next)} />
 			</div>
+			<SponsorLine className="pt-6 lg:pt-4" />
 		</>
 	);
 }

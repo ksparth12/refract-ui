@@ -13,6 +13,7 @@ import Dial from "~/home/dial";
 import Drops from "~/home/drops";
 import Names from "~/home/names";
 import { COLUMN, Part } from "~/home/part";
+import Sponsors from "~/home/sponsors";
 import Unseen from "~/home/unseen";
 import Windows from "~/home/windows";
 import { DemoStage, Stage } from "~/docs/parts";
@@ -104,6 +105,8 @@ export default function Home() {
 				</Part>
 
 				<Names />
+
+				<Sponsors />
 			</main>
 			<SiteFooter />
 		</div>

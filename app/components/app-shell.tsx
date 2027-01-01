@@ -4,12 +4,14 @@ import { DOC_LIST } from "~/docs";
 import { ALL_PATH, DEMOS, componentPath, findEntry } from "~/previews";
 import type { LookContext } from "~/routes/shell";
 import { loadScene } from "~/scenes";
+import { SPONSORS_PATH } from "~/sponsors";
 import { BackdropChoice } from "./backdrop";
 import { LookChoices } from "./choice";
 import { Doodle } from "./doodle";
 import { CloseIcon, MenuIcon } from "./icons";
 import { Mark } from "./logo";
 import { SiteFooter } from "./site-footer";
+import { SponsorLine } from "./sponsor-icons";
 import { Support } from "./support";
 import { ThemeToggle } from "./theme";
 
@@ -98,6 +100,7 @@ function PageNav() {
 			<Group title="Getting started">
 				{DOC_LIST.map((doc) => <Row key={doc.path} to={doc.path} title={doc.title} />)}
 				<Row to={ALL_PATH} title="All components" />
+				<Row to={SPONSORS_PATH} title="Sponsors" />
 			</Group>
 			{DEMOS.map(({ title, items }) => (
 				<Group key={title} title={title}>
@@ -190,13 +193,16 @@ export function PageHeader({ title, about, large, aside, children }: { title: st
  */
 export function AppShell({ look, setLook, picked, pick, children }: LookContext & { children: ReactNode }) {
 	const page = useRef<HTMLDivElement>(null);
-	const { pathname } = useLocation();
+	const { pathname, hash } = useLocation();
 	const shown = useRef(pathname);
 	const entry = findEntry(pathname.split("/")[2]);
 	useEffect(() => {
 		if (shown.current === pathname) return;
 		shown.current = pathname;
-		page.current?.scrollTo({ top: 0 });
+		// To the part of the page that the link names, or else to its top.
+		const part = hash && document.getElementById(hash.slice(1));
+		if (part) part.scrollIntoView();
+		else page.current?.scrollTo({ top: 0 });
 	}, [pathname]);
 
 	return (
@@ -214,13 +220,14 @@ export function AppShell({ look, setLook, picked, pick, children }: LookContext 
 				</div>
 				{entry && (
 					<div className="grid shrink-0 gap-4 border-t border-line pt-4 shadow-[inset_0_1px_0_var(--line-lit)]">
-						<div>
-							<p className="pb-2 text-xs font-medium text-muted">Background</p>
-							<BackdropChoice scene={picked[entry.id] ?? entry.scene} setScene={(scene) => pick(entry.id, scene)} />
-						</div>
+						{/* Above the backgrounds, so that the arrow to it stays on the picture and off the sponsors. */}
 						<div className="relative">
 							<LookChoices titled look={look} setLook={setLook} />
 							<Doodle />
+						</div>
+						<div>
+							<p className="pb-2 text-xs font-medium text-muted">Background</p>
+							<BackdropChoice scene={picked[entry.id] ?? entry.scene} setScene={(scene) => pick(entry.id, scene)} />
 						</div>
 					</div>
 				)}
@@ -235,6 +242,8 @@ export function AppShell({ look, setLook, picked, pick, children }: LookContext 
 					</div>
 				</div>
 				{children}
+				{/* The other pages have them where they fit best. */}
+				{pathname.startsWith("/docs") && <SponsorLine className="mx-auto mt-20 w-full max-w-[1360px] border-t border-line pt-5" />}
 				{/* The page of a component fills the window, so it ends without the footer. */}
 				{!pathname.startsWith("/components/") && <div className="-mx-4 mt-auto -mb-4 lg:-ml-2"><SiteFooter framed /></div>}
 			</div>

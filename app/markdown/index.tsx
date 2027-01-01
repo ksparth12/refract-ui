@@ -10,9 +10,11 @@ import Introduction from "~/routes/docs/introduction";
 import License from "~/routes/docs/license";
 import Styling from "~/routes/docs/styling";
 import Home from "~/routes/home";
+import Sponsors from "~/routes/sponsors";
 import layout from "~/setup/layout.tsx?code";
 import styles from "~/setup/styles.css?code";
 import { SITE, addCommand, markdownPath } from "~/site";
+import { SPONSORS_PATH } from "~/sponsors";
 import reference from "../../packages/refract-ui/API.md?raw";
 import { version } from "../../packages/refract-ui/package.json";
 import { fromHtml } from "./from-html";
@@ -25,6 +27,7 @@ const PAGES: Record<string, ComponentType> = {
 	[DOCS.glass.path]: Glass,
 	[DOCS.styling.path]: Styling,
 	[LICENSE.path]: License,
+	[SPONSORS_PATH]: Sponsors,
 };
 
 async function page(path: string) {

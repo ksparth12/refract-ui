@@ -4,6 +4,7 @@ import { SearchField } from "refract-ui";
 import { PageTools } from "~/components/app-shell";
 import { GlassHint } from "~/components/glass-hint";
 import { ArrowIcon } from "~/components/icons";
+import { SponsorLine } from "~/components/sponsor-icons";
 import { Stage } from "~/docs/parts";
 import { ALL_PATH, DEMOS, ENTRIES, componentPath, type DemoEntry } from "~/previews";
 import { useLook } from "~/routes/shell";
@@ -93,6 +94,7 @@ export default function Components() {
 					<GlassHint />
 				</Stage>
 			</div>
+			<SponsorLine className="pt-5" />
 			<p role="status" className="sr-only">{words.length ? `${count} of ${ENTRIES.length} components` : ""}</p>
 			{groups.map(({ title, items }) => (
 				<section key={title} aria-label={title} className="pt-14">
