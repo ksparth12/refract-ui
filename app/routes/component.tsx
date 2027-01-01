@@ -43,7 +43,7 @@ export function meta({ params }: Route.MetaArgs) {
 export default function ComponentPage({ params }: Route.ComponentProps) {
 	const entry = findEntry(params.id)!;
 	return (
-		<main className="flex flex-1 flex-col">
+		<main className="relative flex flex-1 flex-col">
 			<Preview entry={entry} />
 		</main>
 	);

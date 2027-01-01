@@ -6,6 +6,7 @@ import type { LookContext } from "~/routes/shell";
 import { loadScene } from "~/scenes";
 import { BackdropChoice } from "./backdrop";
 import { LookChoices } from "./choice";
+import { Doodle } from "./doodle";
 import { CloseIcon, MenuIcon } from "./icons";
 import { Mark } from "./logo";
 import { SiteFooter } from "./site-footer";
@@ -169,7 +170,7 @@ export const PageTools = ({ className = "" }: { className?: string }) => (
 /** The top of a page: what it is and what you can do here, then more about it and how to get it. */
 export function PageHeader({ title, about, large, aside, children }: { title: string; about: string; /** For a page to read. */ large?: boolean; aside?: ReactNode; children?: ReactNode }) {
 	return (
-		<header className={`grid gap-x-8 gap-y-3 max-lg:pt-0 xl:grid-cols-[minmax(0,1fr)_auto] ${large ? "pt-4 pb-8 lg:pt-10" : "py-4"}`}>
+		<header className={`relative grid gap-x-8 gap-y-3 max-lg:pt-0 xl:grid-cols-[minmax(0,1fr)_auto] ${large ? "pt-4 pb-8 lg:pt-10" : "py-4"}`}>
 			<div className="flex flex-wrap items-center gap-x-4 gap-y-3 xl:contents">
 				<h1 className={`min-w-0 flex-1 font-semibold text-balance max-sm:basis-full ${large ? "text-[32px]/[1.12] tracking-[-0.025em] sm:text-[42px]/[1.1]" : "text-2xl/8 tracking-tight"}`}>{title}</h1>
 				<div className="flex items-center gap-2 xl:justify-end">
@@ -217,7 +218,10 @@ export function AppShell({ look, setLook, picked, pick, children }: LookContext 
 							<p className="pb-2 text-xs font-medium text-muted">Background</p>
 							<BackdropChoice scene={picked[entry.id] ?? entry.scene} setScene={(scene) => pick(entry.id, scene)} />
 						</div>
-						<LookChoices titled look={look} setLook={setLook} />
+						<div className="relative">
+							<LookChoices titled look={look} setLook={setLook} />
+							<Doodle />
+						</div>
 					</div>
 				)}
 			</aside>

@@ -14,6 +14,9 @@ export const sharePath = (id: string) => `/share/${id}.jpg`;
 /** Where the code is. */
 export const REPO = { url: "https://github.com/ksparth12/refract-ui" };
 
+/** The owner on X. */
+export const PROFILE = { url: "https://x.com/ksparth12", name: "@ksparth12" };
+
 export const COFFEE = "https://buymeacoffee.com/ksparth12";
 
 /** Where people can write to. */

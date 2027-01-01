@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
 	Links,
 	Meta,
@@ -8,6 +9,7 @@ import {
 
 import type { Route } from "./+types/root";
 import { ThemeScript } from "~/components/theme";
+import { watchStars } from "~/live-stars";
 import { askStars } from "~/stars";
 import { SCRIPT_PATH, START } from "~/visits";
 import "./app.css";
@@ -21,7 +23,7 @@ export const links: Route.LinksFunction = () => [
 
 export const loader = async ({ context }: Route.LoaderArgs) => ({ stars: await context.get(askStars)() });
 
-/** The stars stay as they are while you move between pages. */
+/** Moving between pages asks for nothing. The stars are kept up to date on their own (live-stars.ts). */
 export const shouldRevalidate = () => false;
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -50,6 +52,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+	useEffect(watchStars, []);
 	return <Outlet />;
 }
 

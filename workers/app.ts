@@ -1,7 +1,7 @@
 import { RouterContextProvider, createRequestHandler } from "react-router";
 import { SITE, markdownPath } from "../app/site";
-import { askStars } from "../app/stars";
-import { stars } from "./stars";
+import { STARS_PATH, askStars } from "../app/stars";
+import { newestStars, stars } from "./stars";
 import { visits } from "./visits";
 
 const requestHandler = createRequestHandler(
@@ -55,6 +55,8 @@ export default {
 
 		const counted = visits(request, url.pathname);
 		if (counted) return counted;
+
+		if (reads && url.pathname === STARS_PATH) return newestStars();
 
 		const context = new RouterContextProvider();
 		context.set(askStars, () => stars(ctx));

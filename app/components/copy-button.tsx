@@ -3,7 +3,7 @@ import { countCopy } from "~/visits";
 import { CheckIcon, CopyIcon } from "./icons";
 
 /** Copies text, and says so for a moment. */
-export function useCopy(text: string) {
+export function useCopy(text: string, onCopied?: () => void) {
 	const [copied, setCopied] = useState<string>();
 	useEffect(() => {
 		if (copied === undefined) return;
@@ -13,6 +13,7 @@ export function useCopy(text: string) {
 	const done = () => {
 		setCopied(text);
 		countCopy(text);
+		onCopied?.();
 	};
 	return { copied: copied === text, copy: () => navigator.clipboard.writeText(text).then(done, () => {}) };
 }

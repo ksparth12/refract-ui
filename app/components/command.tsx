@@ -12,12 +12,12 @@ import { CopyMark, useCopy } from "./copy-button";
  * Copies the command that adds a component, for the reader's package manager. It shows only the
  * component's short name and is as wide as that. Without the room, a long name fades out at its end.
  */
-export function Command({ id }: { id: string }) {
+export function Command({ id, onCopied }: { id: string; onCopied?: () => void }) {
 	const [manager, setManager] = useState<PackageManager>("npm");
 	const command = addCommand(id, manager);
-	const { copied, copy } = useCopy(command);
+	const { copied, copy } = useCopy(command, onCopied);
 	return (
-		<div className="well flex h-10 w-max max-w-full items-center rounded-xl">
+		<div data-command className="well flex h-10 w-max max-w-full items-center rounded-xl">
 			<div className="shrink-0 pl-1">
 				<Choice
 					bare

@@ -2,9 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { SearchField } from "refract-ui";
 import { PageTools } from "~/components/app-shell";
+import { GlassHint } from "~/components/glass-hint";
 import { ArrowIcon } from "~/components/icons";
 import { Stage } from "~/docs/parts";
 import { ALL_PATH, DEMOS, ENTRIES, componentPath, type DemoEntry } from "~/previews";
+import { useLook } from "~/routes/shell";
 import { loadScene } from "~/scenes";
 import { structuredData } from "~/schema";
 import { SITE, pageMeta, sharePath } from "~/site";
@@ -61,6 +63,7 @@ const Item = ({ entry: { id, title, description, scene } }: { entry: DemoEntry }
 );
 
 export default function Components() {
+	const { look } = useLook();
 	const [find, setFind] = useState("");
 	const words = find.toLowerCase().split(/\s+/).filter(Boolean);
 	const groups = DEMOS.map(({ title, items }) => ({
@@ -76,8 +79,9 @@ export default function Components() {
 				<PageTools />
 			</div>
 			<div className="[&>div]:rounded-[28px]">
-				<Stage scene="ridges" first className="h-[460px]">
-					<div className="grid h-full content-center justify-items-center gap-8 p-5 text-center">
+				<Stage scene="ridges" first material={look.material} className="h-[460px]">
+					{/* On a phone the hint needs the room below. */}
+					<div className="grid h-full content-center justify-items-center gap-8 p-5 text-center max-sm:pb-24">
 						<h1 className="text-[clamp(40px,5.6vw,76px)]/[0.98] font-semibold tracking-[-0.045em] text-balance text-white [text-shadow:0_2px_30px_rgb(10_20_50/0.45)]">Liquid Glass React components</h1>
 						<SearchField className="w-full max-w-lg" aria-label="Find a component" placeholder="What are you building?" value={find} onValueChange={setFind} />
 						<div className="flex flex-wrap justify-center gap-2">
@@ -86,6 +90,7 @@ export default function Components() {
 							))}
 						</div>
 					</div>
+					<GlassHint />
 				</Stage>
 			</div>
 			<p role="status" className="sr-only">{words.length ? `${count} of ${ENTRIES.length} components` : ""}</p>
