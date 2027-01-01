@@ -47,7 +47,9 @@ async function answer(request: Request, url: URL, context: RouterContextProvider
 }
 
 export default {
-	async fetch(request, _env, ctx) {
+	async fetch(request, env, ctx) {
+		// A secret, which not every copy of this site has.
+		const token = (env as { GITHUB_TOKEN?: string }).GITHUB_TOKEN;
 		const url = new URL(request.url);
 		const reads = request.method === "GET" || request.method === "HEAD";
 		const right = reads && rightAddress(url);
@@ -56,10 +58,10 @@ export default {
 		const counted = visits(request, url.pathname);
 		if (counted) return counted;
 
-		if (reads && url.pathname === STARS_PATH) return newestStars();
+		if (reads && url.pathname === STARS_PATH) return newestStars(token);
 
 		const context = new RouterContextProvider();
-		context.set(askStars, () => stars(ctx));
+		context.set(askStars, () => stars(ctx, token));
 		const made = await (reads ? answer(request, url, context) : requestHandler(request, context));
 		const response = new Response(made.body, made);
 		const { headers } = response;

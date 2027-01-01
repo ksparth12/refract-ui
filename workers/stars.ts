@@ -15,8 +15,8 @@ interface Known {
 const whole = (text: string | undefined) => (text ? Number(text) : undefined);
 
 /**
- * The best one first. GitHub's API answers an address only 60 times an hour, and a Worker shares its address with others, so
- * it can refuse. Its page has the same number. The last one is up to half an hour old. No source may be older than that:
+ * The best one first. Without a token GitHub's API answers an address only 60 times an hour, and a Worker shares its address
+ * with others, so it can refuse. With one it answers 5000 times (`npm run secret`). Its page has the same number. The last one is up to half an hour old. No source may be older than that:
  * one that kept its counts for hours made the number go back.
  */
 const SOURCES: [url: string, type: string, read: (answer: string) => number | undefined][] = [
@@ -37,11 +37,14 @@ async function recall() {
 	if (kept && kept.at > (known?.at ?? 0)) known = kept;
 }
 
-async function ask() {
+async function ask(token?: string) {
 	asked = Date.now();
 	for (const [url, type, read] of SOURCES) {
 		try {
-			const answer = await fetch(url, { headers: { "User-Agent": "refract-ui-site", Accept: type }, signal: AbortSignal.timeout(2500) });
+			const headers: Record<string, string> = { "User-Agent": "refract-ui-site", Accept: type };
+			// For GitHub's API and nobody else.
+			if (token && url.startsWith("https://api.github.com/")) headers.Authorization = `Bearer ${token}`;
+			const answer = await fetch(url, { headers, signal: AbortSignal.timeout(2500) });
 			if (!answer.ok) {
 				await answer.body?.cancel();
 				continue;
@@ -58,10 +61,10 @@ async function ask() {
 }
 
 /** The stars for a page. It doesn't wait for a new count if there is one already: the browser asks for that (app/live-stars.ts). */
-export async function stars(ctx: ExecutionContext) {
+export async function stars(ctx: ExecutionContext, token?: string) {
 	if (old()) await recall();
 	if (old() && Date.now() - asked > 10_000) {
-		const asking = ask();
+		const asking = ask(token);
 		ctx.waitUntil(asking);
 		if (!known) await Promise.race([asking, new Promise((done) => setTimeout(done, PATIENCE))]);
 	}
@@ -69,8 +72,8 @@ export async function stars(ctx: ExecutionContext) {
 }
 
 /** The stars for a page that is open already, at most a minute old as long as GitHub answers. */
-export async function newestStars() {
+export async function newestStars(token?: string) {
 	if (old()) await recall();
-	if (old() && Date.now() - asked > 10_000) await ask();
+	if (old() && Date.now() - asked > 10_000) await ask(token);
 	return Response.json({ stars: known?.stars }, { headers: { "Cache-Control": "no-store" } });
 }
