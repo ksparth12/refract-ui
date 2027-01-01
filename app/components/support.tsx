@@ -99,12 +99,12 @@ export function Support({ words, className = "" }: { words?: boolean; className?
 	const stars = useStars();
 	const size = words ? "h-9 px-4" : "h-8 px-3";
 	return (
-		<div className={`flex items-center gap-2 sm:gap-2.5 ${words ? "flex-wrap gap-y-5 text-[14px]" : "shrink-0 text-[13px]"} ${className}`}>
-			{/* A phone has no room for it in the header. It is in the footer too. */}
-			<a href={PROFILE.url} data-follow={words ? undefined : ""} onClick={() => once(FOLLOW_KEY)} target="_blank" rel="noreferrer" aria-label={`Follow ${PROFILE.name} on X`} title={PROFILE.name} className={`support group focus-ring relative rounded-full ${words ? "" : "max-sm:hidden"}`}>
+		<div className={`flex items-center ${words ? "gap-2" : "gap-1.5"} sm:gap-2.5 ${words ? "flex-wrap gap-y-5 text-[14px]" : "shrink-0 text-[13px]"} ${className}`}>
+			{/* In the header of a phone there is only room for the X, and on a narrow one the coffee is only its cup. */}
+			<a href={PROFILE.url} data-follow={words ? undefined : ""} onClick={() => once(FOLLOW_KEY)} target="_blank" rel="noreferrer" aria-label={`Follow ${PROFILE.name} on X`} title={PROFILE.name} className="support group focus-ring relative rounded-full">
 				<Heart className={`${behind} size-[22px] ${words ? "group-hover:-top-[19px] group-focus-visible:-top-[19px]" : "group-hover:-top-[15px] group-focus-visible:-top-[15px] group-data-asked:-top-[15px]"}`} />
-				<span className={`${pill} ${words ? "h-9 pr-4 pl-1" : "h-8 pr-3 pl-1"} bg-frame text-ink`}>
-					<img src={parth} alt="" width="28" height="28" draggable={false} className={`support-me rounded-full ${words ? "size-7" : "size-6"}`} />
+				<span className={`${pill} ${words ? "h-9 pr-4 pl-1" : "h-8 pr-3 pl-1 max-sm:w-8 max-sm:justify-center max-sm:p-0"} bg-frame text-ink`}>
+					<img src={parth} alt="" width="28" height="28" draggable={false} className={`support-me rounded-full ${words ? "size-7" : "size-6 max-sm:hidden"}`} />
 					<Follow className="size-3.5" />
 					{words && "Follow on X"}
 				</span>
@@ -114,8 +114,10 @@ export function Support({ words, className = "" }: { words?: boolean; className?
 				<span className={`${pill} ${size} bg-frame text-ink`}><Star className="size-4" />{stars === undefined ? "Star" : <Count stars={stars} />}{words && <span className="font-medium text-soft">on GitHub</span>}</span>
 			</a>
 			<a href={COFFEE} target="_blank" rel="noreferrer" aria-label="Buy me a coffee" className="support group focus-ring relative rounded-full">
-				<Cup className={`${behind} h-[30px] ${words ? "group-hover:-top-[21px] group-focus-visible:-top-[21px]" : "group-hover:-top-[12px] group-focus-visible:-top-[12px]"}`} />
-				<span className={`${pill} ${size} bg-(--bmc) text-[#0d0c22]`}>{words ? "Buy me a coffee" : "Coffee"}</span>
+				<Cup className={`${behind} h-[30px] ${words ? "group-hover:-top-[21px] group-focus-visible:-top-[21px]" : "group-hover:-top-[12px] group-focus-visible:-top-[12px] max-[429px]:hidden"}`} />
+				<span className={`${pill} ${size} bg-(--bmc) text-[#0d0c22] ${words ? "" : "max-[429px]:w-8 max-[429px]:justify-center max-[429px]:p-0"}`}>
+					{words ? "Buy me a coffee" : <><span className="max-[429px]:hidden">Coffee</span><Cup className="h-[19px] min-[430px]:hidden" /></>}
+				</span>
 			</a>
 		</div>
 	);
