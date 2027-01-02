@@ -31,11 +31,11 @@ const Logo = (props: ComponentProps<"svg">) => <svg aria-hidden="true" className
 /** Everyone who sponsors Refract UI, in the order they came. The README has the same list. */
 export const SPONSORS: Sponsor[] = [
 	{
-		name: "Wensity",
+		name: "Wensity UI",
 		plan: "gold",
-		url: "https://wensity.com",
-		about: "Designs and builds websites for startups and brands.",
-		kind: "Website design",
+		url: "https://ui.wensity.com",
+		about: "React components, blocks, templates, icons and skill files.",
+		kind: "UI library",
 		picture: wensity,
 	},
 	{

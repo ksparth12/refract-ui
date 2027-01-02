@@ -115,7 +115,7 @@ Each one has its own page with a live example, its code and its command.
 ## Sponsors
 
 <p align="center">
-  <a href="https://wensity.com"><img src=".github/readme/sponsor-wensity.webp" width="72" height="72" align="absmiddle" alt=""></a>&nbsp;&nbsp;&nbsp;<a href="https://wensity.com"><b>Wensity</b></a> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://ui.wensity.com"><img src=".github/readme/sponsor-wensity.webp" width="72" height="72" align="absmiddle" alt=""></a>&nbsp;&nbsp;&nbsp;<a href="https://ui.wensity.com"><b>Wensity UI</b></a> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://skimbly.com"><img src=".github/readme/sponsor-skimbly.svg" width="72" height="72" align="absmiddle" alt=""></a>&nbsp;&nbsp;&nbsp;<a href="https://skimbly.com"><b>Skimbly</b></a>
 </p>
 
